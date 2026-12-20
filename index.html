@@ -191,7 +191,7 @@ h1{flex:none;font-size:20px;line-height:44px;font-weight:800;letter-spacing:-.02
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.png">
-<meta name="version" content="031ea5b55851">
+<meta name="version" content="21e929f9d9ac">
 </head>
 <body>
 <div id="ring" aria-hidden="true"></div>
@@ -504,7 +504,7 @@ if (document.querySelector('link[rel=manifest]')) {
     navigator.storage?.persist?.().catch(() => {});
     if (!await got()) return load();
     if (ask) { const a = ask; ask = null; return a.prompt(); }
-    $('steps').innerHTML = (apple ? [...other ? ['먼저 사파리로 이 주소를 엽니다'] : [], '사파리의 공유 버튼을 누릅니다', '“홈 화면에 추가”를 누릅니다', '새로 생긴 아이콘을 인터넷이 될 때 한 번 엽니다', '설정에서 “내려받았습니다”를 확인합니다'] : ['브라우저 메뉴(⋮)를 누릅니다', '“홈 화면에 추가”를 누릅니다', '새로 생긴 아이콘을 인터넷이 될 때 한 번 엽니다']).map(t => `<li>${t}</li>`).join('');
+    $('steps').innerHTML = (apple ? [...other ? ['먼저 사파리로 이 주소를 엽니다'] : [], '사파리의 공유 버튼을 누릅니다', '“홈 화면에 추가”를 누릅니다', '새로 생긴 아이콘을 인터넷이 될 때 한 번 엽니다'] : ['브라우저 메뉴(⋮)를 누릅니다', '“홈 화면에 추가”를 누릅니다', '새로 생긴 아이콘을 인터넷이 될 때 한 번 엽니다']).map(t => `<li>${t}</li>`).join('');
     $('steps').hidden = !$('steps').hidden; $('steps').scrollIntoView({block: 'nearest'});
   };
 }

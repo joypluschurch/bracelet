@@ -1,4 +1,4 @@
-const V = '031ea5b55851', FILES = ['manifest.webmanifest', 'icon.png'];
+const V = '21e929f9d9ac', FILES = ['manifest.webmanifest', 'icon.png'];
 // 방금 화면을 열며 받은 페이지를 다시 쓴다(두 번 받지 않게). 옛 판이면 새로 받고, 그래도 다르면 저장하지 않는다
 const page = async cache => { const r = await fetch('./', {cache}); return r.ok && (await r.clone().text()).includes('content="' + V + '"') ? r : null; };
 addEventListener('install', e => e.waitUntil((async () => { const r = await page('default') || await page('reload'); if (!r) throw new Error('새 판을 받지 못함'); const c = await caches.open(V); await c.addAll(FILES.map(f => new Request(f, {cache: 'reload'}))); await c.put('./', r); await skipWaiting(); })()));
